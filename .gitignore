@@ -1,0 +1,19 @@
+node_modules/
+dist/
+.env
+*.log
+data/output/*
+data/analytics/*
+!data/output/.gitkeep
+!data/analytics/.gitkeep
+
+# macOS
+.DS_Store
+
+# Temp/debug files
+*.html
+*.png
+!src/**/*.html
+
+# Claude
+.claude/
