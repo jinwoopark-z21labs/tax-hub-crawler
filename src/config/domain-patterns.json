@@ -1,0 +1,142 @@
+{
+  "taxFirm": {
+    "menuKeywords": {
+      "staffPage": {
+        "primary": ["구성원", "구성원 소개", "전문가", "세무사 소개", "구성원소개", "전문가소개"],
+        "secondary": ["People", "Team", "전문인력", "임직원", "Our Team", "About Us"],
+        "contextual": ["대표", "파트너", "이사", "세무사"]
+      },
+      "parentMenu": {
+        "primary": ["회사소개", "법인소개", "About", "소개"],
+        "secondary": ["사업영역", "서비스", "Services"]
+      }
+    },
+    "staffPositions": {
+      "executive": ["대표세무사", "대표이사", "대표", "CEO", "대표 세무사"],
+      "partner": ["파트너", "이사", "부대표", "Partner", "공동대표"],
+      "senior": ["상무", "전무", "본부장", "실장"],
+      "professional": ["세무사", "공인회계사", "변호사", "CPA", "Tax Accountant"],
+      "staff": ["팀장", "차장", "과장", "대리", "사원", "Manager"]
+    },
+    "certifications": [
+      "세무사",
+      "공인회계사",
+      "CPA",
+      "관세사",
+      "변리사",
+      "변호사",
+      "감정평가사",
+      "경영지도사",
+      "EA"
+    ],
+    "specialties": [
+      "법인세",
+      "소득세",
+      "부가가치세",
+      "상속세",
+      "증여세",
+      "양도소득세",
+      "세무조사",
+      "조세불복",
+      "국제조세",
+      "기장대리",
+      "세무기장",
+      "경리대행",
+      "급여관리",
+      "기업인수합병",
+      "M&A",
+      "가업승계",
+      "세무컨설팅"
+    ],
+    "sitePatterns": {
+      "urlPatterns": [
+        "{name}tax.co.kr",
+        "{name}.co.kr",
+        "www.{name}.co.kr",
+        "{name}tax.com",
+        "{name}세무법인.kr",
+        "{name}ac.co.kr"
+      ],
+      "nameNormalization": {
+        "remove": ["세무법인", "(주)", "㈜", " ", "주식회사"],
+        "replace": {
+          "&": "and",
+          "앤": "n"
+        },
+        "lowercase": true
+      }
+    },
+    "pageStructures": {
+      "cardLayout": {
+        "selectors": [
+          ".member-card",
+          ".staff-item",
+          ".team-member",
+          ".profile-card",
+          ".people-item",
+          "[class*='member']",
+          "[class*='staff']"
+        ],
+        "confidence": 0.8
+      },
+      "tableLayout": {
+        "selectors": [
+          "table.members",
+          ".member-table",
+          "table.staff",
+          "table.team"
+        ],
+        "confidence": 0.7
+      },
+      "listLayout": {
+        "selectors": [
+          "ul.members",
+          ".member-list",
+          "ol.staff-list",
+          ".people-list"
+        ],
+        "confidence": 0.6
+      },
+      "gridLayout": {
+        "selectors": [
+          ".member-grid",
+          ".staff-grid",
+          ".team-grid",
+          "[class*='grid']"
+        ],
+        "confidence": 0.65
+      }
+    },
+    "blacklistDomains": [
+      "kacpta.or.kr",
+      "saramin.co.kr",
+      "jobkorea.co.kr",
+      "blog.naver.com",
+      "cafe.naver.com",
+      "tistory.com",
+      "brunch.co.kr",
+      "linkedin.com",
+      "facebook.com",
+      "instagram.com"
+    ],
+    "careerPatterns": {
+      "government": [
+        "국세청",
+        "국세심판원",
+        "조세심판원",
+        "기획재정부",
+        "세무서",
+        "지방국세청"
+      ],
+      "bigFirm": [
+        "삼일회계법인",
+        "삼정KPMG",
+        "안진회계법인",
+        "한영회계법인",
+        "EY한영",
+        "딜로이트",
+        "BDO"
+      ]
+    }
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "siteFinding": {
+    "strategies": [
+      {
+        "id": "search_exact",
+        "name": "정확한 법인명 검색",
+        "priority": 1,
+        "queryTemplate": "세무법인 {firmName} 공식 홈페이지",
+        "successRate": 0.65,
+        "conditions": ["always"]
+      },
+      {
+        "id": "search_with_phone",
+        "name": "전화번호 포함 검색",
+        "priority": 2,
+        "queryTemplate": "세무법인 {firmName} {phone}",
+        "successRate": 0.45,
+        "conditions": ["after_exact_fail"]
+      },
+      {
+        "id": "search_with_region",
+        "name": "지역 포함 검색",
+        "priority": 3,
+        "queryTemplate": "{region} 세무법인 {firmName}",
+        "successRate": 0.40,
+        "conditions": ["after_phone_fail", "has_region"]
+      },
+      {
+        "id": "inference_from_pattern",
+        "name": "도메인 패턴 추론",
+        "priority": 4,
+        "patterns": [
+          "https://{normalizedName}.co.kr",
+          "https://www.{normalizedName}.co.kr",
+          "https://{normalizedName}tax.co.kr",
+          "https://{normalizedName}tax.com",
+          "https://www.{normalizedName}tax.co.kr"
+        ],
+        "successRate": 0.15,
+        "conditions": ["after_all_search_fail"]
+      }
+    ]
+  },
+  "menuNavigation": {
+    "strategies": [
+      {
+        "id": "direct_keyword",
+        "name": "직접 키워드 매칭",
+        "priority": 1,
+        "keywords": ["구성원", "전문가", "세무사소개", "people", "team", "구성원소개"],
+        "successRate": 0.70,
+        "conditions": ["always"]
+      },
+      {
+        "id": "submenu_exploration",
+        "name": "서브메뉴 탐색",
+        "priority": 2,
+        "parentKeywords": ["회사소개", "about", "법인소개", "소개"],
+        "successRate": 0.55,
+        "conditions": ["after_direct_fail"]
+      },
+      {
+        "id": "llm_inference",
+        "name": "LLM 메뉴 분석",
+        "priority": 3,
+        "successRate": 0.45,
+        "conditions": ["after_submenu_fail"]
+      }
+    ]
+  },
+  "dataExtraction": {
+    "strategies": [
+      {
+        "id": "structured_html",
+        "name": "구조화된 HTML 파싱",
+        "priority": 1,
+        "selectors": [".member", ".staff", ".team-member", ".people"],
+        "successRate": 0.60,
+        "conditions": ["always"]
+      },
+      {
+        "id": "card_layout",
+        "name": "카드 레이아웃 감지",
+        "priority": 2,
+        "selectors": [".card", ".profile-card", ".member-card"],
+        "successRate": 0.50,
+        "conditions": ["after_structured_fail"]
+      },
+      {
+        "id": "table_extraction",
+        "name": "테이블 데이터 추출",
+        "priority": 3,
+        "selectors": ["table", ".member-table", ".staff-table"],
+        "successRate": 0.40,
+        "conditions": ["after_card_fail"]
+      },
+      {
+        "id": "llm_full_parse",
+        "name": "LLM 전체 분석",
+        "priority": 4,
+        "successRate": 0.35,
+        "conditions": ["after_table_fail"]
+      }
+    ]
+  },
+  "retryConfig": {
+    "NETWORK_TIMEOUT": {
+      "maxAttempts": 3,
+      "backoffMs": [1000, 3000, 10000],
+      "action": "retry_same"
+    },
+    "PAGE_BLOCKED_BOT": {
+      "maxAttempts": 2,
+      "backoffMs": [5000, 15000],
+      "action": "change_user_agent"
+    },
+    "LLM_RATE_LIMITED": {
+      "maxAttempts": 5,
+      "backoffMs": [2000, 5000, 10000, 30000, 60000],
+      "action": "wait_and_retry"
+    },
+    "CONTENT_NOT_FOUND": {
+      "maxAttempts": 1,
+      "action": "next_strategy"
+    }
+  }
+}
