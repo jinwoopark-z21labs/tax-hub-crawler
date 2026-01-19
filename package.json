@@ -1,0 +1,28 @@
+{
+  "name": "tax-firm-crawler",
+  "version": "1.0.0",
+  "description": "Claude Code CLI 기반 세무법인 크롤러",
+  "main": "dist/orchestrator.js",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/orchestrator.js",
+    "dev": "tsx src/orchestrator.ts",
+    "test:sample": "tsx src/orchestrator.ts --sample 5",
+    "test:batch": "tsx src/orchestrator.ts --batch 20",
+    "extract:modal": "tsx src/run-modal-extraction.ts"
+  },
+  "dependencies": {
+    "csv-parser": "^3.2.0",
+    "dotenv": "^16.4.0",
+    "fs-extra": "^11.2.0",
+    "puppeteer": "^24.35.0",
+    "zod": "^3.24.0"
+  },
+  "devDependencies": {
+    "@types/fs-extra": "^11.0.4",
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0"
+  }
+}
